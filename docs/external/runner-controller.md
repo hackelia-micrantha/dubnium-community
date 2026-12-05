@@ -6,16 +6,22 @@ The public design goal is simple: **keep controller authority persistent, but ma
 
 ## Responsibility split
 
+**Configure once. Execute on demand.** GitHub integration automates the lifecycle of eligible disposable runners after initial repository configuration. Access credentials are replaceable and protected at rest; controller authority remains separate from job identity. Pull-request workflow rules can select relevant checks without requiring an idle worker per repository. Required verification remains independent of optional workflow selection.
+
 ```mermaid
-flowchart LR
-    A[Repository demand] --> B[Runner Controller]
-    B --> C{Admission permitted?}
-    C -- no --> D[Remain waiting or denied]
-    C -- yes --> E[Short-lived worker]
-    E --> F[One job]
-    F --> G[Cleanup and reconciliation]
-    G --> B
+flowchart TD
+    P[Pull request] --> G[Relevant workflows]
+    G --> F[Runner controller]
+    A[Operator or assistant request] -. planned .-> S[Governed capability]
+    F --> Q[Shared capacity admission]
+    S -. planned .-> Q
+    R[Resource constraints] --> Q
+    Q -->|Admitted| W[Disposable worker]
+    Q -->|Not admitted| D[No worker created]
+    W --> E[Outcome and reconciliation]
 ```
+
+Solid links describe the ordinary source-level CI architecture; dashed links are planned. Physical qualification remains deployment-specific.
 
 The controller owns lifecycle decisions and status. The worker owns one admitted job and then disappears.
 
@@ -112,6 +118,8 @@ Ambiguous ownership should fail safely rather than guessing that an unknown work
 
 ## Queue priority does not create authority
 
+**Resource-aware fair sharing.** Eligible repositories share bounded execution capacity. Waiting repositories receive fair opportunities as capacity becomes available; an available worker slot alone does not guarantee admission. CPU, memory, storage capacity and I/O constraints apply. Ordering changes neither eligibility nor authorized scope. This is not a guarantee of equal resource allocations, weighted multi-resource scheduling or strict ordering of individual jobs.
+
 When multiple already-authorized jobs are waiting for bounded local capacity, ordering may decide which job receives the next available slot.
 
 Priority changes **order**, not eligibility. A lower-level workflow request cannot use queue manipulation to select another repository's profile, stronger credentials, or additional capability.
@@ -129,6 +137,8 @@ Initial source-level signing and rejection tests have passed, while end-to-end w
 A related workstream explores running bounded integration tests through the platform's existing capability boundary rather than giving CI jobs unrestricted host or container access. This remains under implementation and qualification, not a generally available CI feature.
 
 ## Supervisor-mediated ad hoc runners
+
+The planned direct-request origin would allow an authorized operator or assistant to submit a bounded workload specification independently of conventional CI. It is not a currently supported runner-start API.
 
 A planned complementary execution mode would allow an operator or authorized assistant to request a bounded engineering workload through the Supervisor without requiring a Git commit or conventional CI assignment. The intended outcome is short-lived isolated execution, explicit admission and resource limits, attributable results, and cleanup. Model participation is optional; deterministic workloads are equally useful.
 
