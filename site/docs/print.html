@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-007cc100.js";
+            window.path_to_searchindex_js = "searchindex-20f38cc0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-111e0900.js"></script>
@@ -685,6 +685,17 @@ dubctl runners status --json
 <p><code>dubctl runners</code> exposes bounded observation and control for self-hosted CI capacity. Its read-only status and watch surfaces report controller-owned state such as effective eligibility, capacity and occupancy, worker lifecycle, and reconciliation health instead of asking operators to infer runner state from labels or process lists.</p>
 <p>Runner admission remains policy-bound. Repository identity, capability profile, credentials, and resource envelope come from reviewed configuration; workflow-controlled input cannot select a stronger profile or another repository’s authority. Admitted jobs execute in short-lived workers and do not inherit the controller’s long-lived credentials.</p>
 <p>Administrative runner controls affect whether already-declared capacity may accept work. They do not edit the underlying registry, mint new capability, or turn a workflow request into authorization.</p>
+<h3 id="security-laboratory"><a class="header" href="#security-laboratory">Security laboratory</a></h3>
+<p>Dubnium provides a reproducible security-tooling environment for authorized diagnostics and controlled experiments. A trusted host shell and an isolated disposable test environment have different trust boundaries; the former must not be treated as containment. Isolated execution is implemented in source, with deployment qualification outstanding. Model-directed mobile security assessment remains research rather than a supported autonomous testing service. Use owned or explicitly authorized targets and synthetic test data.</p>
+<pre class="mermaid">flowchart TD
+    T[Reproducible tools] --&gt; H[Trusted host shell]
+    T --&gt; I[Isolated test environment]
+    I --&gt; V[Validate boundary]
+    V --&gt;|Valid| E[Bounded experiment]
+    V --&gt;|Invalid| D[Do not execute]
+    E --&gt; O[Validate outputs and reconcile]
+</pre>
+
 <h2 id="capability-clients"><a class="header" href="#capability-clients">Capability clients</a></h2>
 <p>A developing <code>capctl</code> interface provides a focused way to inspect the Capability Gateway without duplicating its policy decisions. Future clients, including approved MCP tools, may request a narrow governed capability rather than receiving blanket shell or host access.</p>
 <p>This is an evolving interface. The book does not present the client or external MCP access as a completed production integration.</p>
@@ -713,16 +724,20 @@ What is actually active?                   -&gt; runtime observation
 <p>Dubnium treats self-hosted CI capacity as a governed runtime resource rather than a collection of permanently waiting runner processes.</p>
 <p>The public design goal is simple: <strong>keep controller authority persistent, but make ordinary job execution short-lived and bounded</strong>.</p>
 <h2 id="responsibility-split"><a class="header" href="#responsibility-split">Responsibility split</a></h2>
-<pre class="mermaid">flowchart LR
-    A[Repository demand] --&gt; B[Runner Controller]
-    B --&gt; C{Admission permitted?}
-    C -- no --&gt; D[Remain waiting or denied]
-    C -- yes --&gt; E[Short-lived worker]
-    E --&gt; F[One job]
-    F --&gt; G[Cleanup and reconciliation]
-    G --&gt; B
+<p><strong>Configure once. Execute on demand.</strong> GitHub integration automates the lifecycle of eligible disposable runners after initial repository configuration. Access credentials are replaceable and protected at rest; controller authority remains separate from job identity. Pull-request workflow rules can select relevant checks without requiring an idle worker per repository. Required verification remains independent of optional workflow selection.</p>
+<pre class="mermaid">flowchart TD
+    P[Pull request] --&gt; G[Relevant workflows]
+    G --&gt; F[Runner controller]
+    A[Operator or assistant request] -. planned .-&gt; S[Governed capability]
+    F --&gt; Q[Shared capacity admission]
+    S -. planned .-&gt; Q
+    R[Resource constraints] --&gt; Q
+    Q --&gt;|Admitted| W[Disposable worker]
+    Q --&gt;|Not admitted| D[No worker created]
+    W --&gt; E[Outcome and reconciliation]
 </pre>
 
+<p>Solid links describe the ordinary source-level CI architecture; dashed links are planned. Physical qualification remains deployment-specific.</p>
 <p>The controller owns lifecycle decisions and status. The worker owns one admitted job and then disappears.</p>
 <h2 id="why-not-keep-ordinary-runners-permanently-idle"><a class="header" href="#why-not-keep-ordinary-runners-permanently-idle">Why not keep ordinary runners permanently idle?</a></h2>
 <p>A permanently waiting worker carries more ambient state than Dubnium needs for ordinary CI demand. Short-lived workers reduce the amount of time job execution environments exist and make ownership easier to reason about.</p>
@@ -784,6 +799,7 @@ dubctl runners status --json
 <p>The goal is not to preserve a worker at all costs. The goal is to restore an explainable relationship between admitted work, owned resources, and observed runtime state.</p>
 <p>Ambiguous ownership should fail safely rather than guessing that an unknown worker can be reused or deleted.</p>
 <h2 id="queue-priority-does-not-create-authority"><a class="header" href="#queue-priority-does-not-create-authority">Queue priority does not create authority</a></h2>
+<p><strong>Resource-aware fair sharing.</strong> Eligible repositories share bounded execution capacity. Waiting repositories receive fair opportunities as capacity becomes available; an available worker slot alone does not guarantee admission. CPU, memory, storage capacity and I/O constraints apply. Ordering changes neither eligibility nor authorized scope. This is not a guarantee of equal resource allocations, weighted multi-resource scheduling or strict ordering of individual jobs.</p>
 <p>When multiple already-authorized jobs are waiting for bounded local capacity, ordering may decide which job receives the next available slot.</p>
 <p>Priority changes <strong>order</strong>, not eligibility. A lower-level workflow request cannot use queue manipulation to select another repository’s profile, stronger credentials, or additional capability.</p>
 <h2 id="faster-reproducible-ci-through-caching"><a class="header" href="#faster-reproducible-ci-through-caching">Faster reproducible CI through caching</a></h2>
@@ -793,6 +809,7 @@ dubctl runners status --json
 <h2 id="governed-integration-tests"><a class="header" href="#governed-integration-tests">Governed integration tests</a></h2>
 <p>A related workstream explores running bounded integration tests through the platform’s existing capability boundary rather than giving CI jobs unrestricted host or container access. This remains under implementation and qualification, not a generally available CI feature.</p>
 <h2 id="supervisor-mediated-ad-hoc-runners"><a class="header" href="#supervisor-mediated-ad-hoc-runners">Supervisor-mediated ad hoc runners</a></h2>
+<p>The planned direct-request origin would allow an authorized operator or assistant to submit a bounded workload specification independently of conventional CI. It is not a currently supported runner-start API.</p>
 <p>A planned complementary execution mode would allow an operator or authorized assistant to request a bounded engineering workload through the Supervisor without requiring a Git commit or conventional CI assignment. The intended outcome is short-lived isolated execution, explicit admission and resource limits, attributable results, and cleanup. Model participation is optional; deterministic workloads are equally useful.</p>
 <p>Conventional CI and on-demand work should be able to coexist within bounded capacity. Each request needs its own identity and authority. An ad hoc result does not automatically satisfy protected CI checks. Additional CI provider integrations and recursive workflow composition are longer-term research directions, not current support commitments. Each requires separate qualification.</p>
 <p>See <a href="#ai-and-automation">AI and Automation</a>.</p>

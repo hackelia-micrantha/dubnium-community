@@ -44,6 +44,20 @@ Runner admission remains policy-bound. Repository identity, capability profile, 
 
 Administrative runner controls affect whether already-declared capacity may accept work. They do not edit the underlying registry, mint new capability, or turn a workflow request into authorization.
 
+### Security laboratory
+
+Dubnium provides a reproducible security-tooling environment for authorized diagnostics and controlled experiments. A trusted host shell and an isolated disposable test environment have different trust boundaries; the former must not be treated as containment. Isolated execution is implemented in source, with deployment qualification outstanding. Model-directed mobile security assessment remains research rather than a supported autonomous testing service. Use owned or explicitly authorized targets and synthetic test data.
+
+```mermaid
+flowchart TD
+    T[Reproducible tools] --> H[Trusted host shell]
+    T --> I[Isolated test environment]
+    I --> V[Validate boundary]
+    V -->|Valid| E[Bounded experiment]
+    V -->|Invalid| D[Do not execute]
+    E --> O[Validate outputs and reconcile]
+```
+
 ## Capability clients
 
 A developing `capctl` interface provides a focused way to inspect the Capability Gateway without duplicating its policy decisions. Future clients, including approved MCP tools, may request a narrow governed capability rather than receiving blanket shell or host access.
