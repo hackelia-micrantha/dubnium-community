@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-007cc100.js";
+            window.path_to_searchindex_js = "searchindex-2f2833b9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-111e0900.js"></script>
@@ -301,6 +301,32 @@ operation authorized
 <li><strong>Observable automation:</strong> portable event interoperability, operational status, and traceable outcomes are being expanded without making telemetry an authorization source.</li>
 <li><strong>Resource-aware AI:</strong> bounded usage concepts and local inference evaluations are active areas of exploration, not promised performance or deployed model offerings.</li>
 </ul>
+<h3 id="capability-families-under-design"><a class="header" href="#capability-families-under-design">Capability families under design</a></h3>
+<p>Dubnium is exploring the following user-facing capability families. This inventory describes intended outcomes and evaluation status, not installed services or a delivery schedule.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Capability family</th><th>Intended user-facing outcome</th><th>Direction</th></tr>
+</thead>
+<tbody>
+<tr><td>Task management</td><td>Explore a common interface for organizing and tracking work across task-management tools.</td><td>Exploratory</td></tr>
+<tr><td>Scheduling</td><td>Define, inspect, and manage deferred or recurring work; evaluate optional integrations.</td><td>Experimental</td></tr>
+<tr><td>Time tracking</td><td>Record and review project effort with portable, user-controlled records.</td><td>Planned</td></tr>
+<tr><td>Workflow automation</td><td>Coordinate multi-step work and observe progress and outcomes.</td><td>Developing</td></tr>
+<tr><td>Repository and development operations</td><td>Aim to make scoped repository operations and reproducible development environments easier to use.</td><td>Developing</td></tr>
+<tr><td>Build and test execution</td><td>Aim to support bounded builds, integration tests, and on-demand engineering workloads.</td><td>Developing</td></tr>
+<tr><td>Model-assisted engineering</td><td>Evaluate optional model-assisted and specialist workflows for engineering tasks, without granting effect authority.</td><td>Experimental</td></tr>
+<tr><td>Model training and evaluation</td><td>Evaluate bounded training and candidate model artifacts; promotion and runtime activation are separate decisions.</td><td>Experimental</td></tr>
+<tr><td>Context and memory</td><td>Explore scoped reusable engineering context; context and memory do not confer authority.</td><td>Experimental</td></tr>
+<tr><td>Independent verification</td><td>Request functional and security checks and assess outcomes independently of the originating action.</td><td>Developing</td></tr>
+<tr><td>Operational observation</td><td>Inspect system and workload status and obtain attributable outcome evidence.</td><td>Developing</td></tr>
+<tr><td>System lifecycle and recovery</td><td>Support reviewed maintenance and recovery operations with explicit authorization and verification.</td><td>Developing</td></tr>
+</tbody>
+</table>
+</div>
+<p>Exploratory denotes an evaluated or proposed direction; Planned denotes defined future work; Developing denotes ongoing engineering; Experimental denotes evolving interfaces or experimental capability work. These labels describe engineering direction, not implementation status or evidence of qualification. The outcomes listed are design goals, not a list of available operations. No operation is represented as qualified or available by this inventory.</p>
+<p>Task, scheduling, and time-tracking capabilities are intended to support replaceable integrations where practical. Scheduling has an experimental public contract; external adapters are not yet qualified. Task and time-tracking integrations remain design goals. Support may vary by service, and unsupported operations must remain explicit. A schedule, task, time-tracking record, model output, or specialist recommendation cannot authorize consequential operations. Independent authorization and verification remain separate from assistance and execution.</p>
+<p>Provider availability, interoperability, production readiness, and delivery dates are not implied.</p>
 <p>The strongest public artifacts are versioned contracts, synthetic examples, conformance tests, and reproducible demonstrations. Private infrastructure, operational incidents, implementation wiring, unpublished benchmark data, and policy internals are outside this book.</p>
 <p>See <a href="#research-foundations">Research foundations</a> for a ranked selection of relevant public literature.</p>
 <h2 id="public-validation-opportunities"><a class="header" href="#public-validation-opportunities">Public validation opportunities</a></h2>
@@ -685,6 +711,17 @@ dubctl runners status --json
 <p><code>dubctl runners</code> exposes bounded observation and control for self-hosted CI capacity. Its read-only status and watch surfaces report controller-owned state such as effective eligibility, capacity and occupancy, worker lifecycle, and reconciliation health instead of asking operators to infer runner state from labels or process lists.</p>
 <p>Runner admission remains policy-bound. Repository identity, capability profile, credentials, and resource envelope come from reviewed configuration; workflow-controlled input cannot select a stronger profile or another repository’s authority. Admitted jobs execute in short-lived workers and do not inherit the controller’s long-lived credentials.</p>
 <p>Administrative runner controls affect whether already-declared capacity may accept work. They do not edit the underlying registry, mint new capability, or turn a workflow request into authorization.</p>
+<h3 id="security-laboratory"><a class="header" href="#security-laboratory">Security laboratory</a></h3>
+<p>Dubnium provides a reproducible security-tooling environment for authorized diagnostics and controlled experiments. A trusted host shell and an isolated disposable test environment have different trust boundaries; the former must not be treated as containment. Isolated execution is implemented in source, with deployment qualification outstanding. Model-directed mobile security assessment remains research rather than a supported autonomous testing service. Use owned or explicitly authorized targets and synthetic test data.</p>
+<pre class="mermaid">flowchart TD
+    T[Reproducible tools] --&gt; H[Trusted host shell]
+    T --&gt; I[Isolated test environment]
+    I --&gt; V[Validate boundary]
+    V --&gt;|Valid| E[Bounded experiment]
+    V --&gt;|Invalid| D[Do not execute]
+    E --&gt; O[Validate outputs and reconcile]
+</pre>
+
 <h2 id="capability-clients"><a class="header" href="#capability-clients">Capability clients</a></h2>
 <p>A developing <code>capctl</code> interface provides a focused way to inspect the Capability Gateway without duplicating its policy decisions. Future clients, including approved MCP tools, may request a narrow governed capability rather than receiving blanket shell or host access.</p>
 <p>This is an evolving interface. The book does not present the client or external MCP access as a completed production integration.</p>
@@ -713,16 +750,20 @@ What is actually active?                   -&gt; runtime observation
 <p>Dubnium treats self-hosted CI capacity as a governed runtime resource rather than a collection of permanently waiting runner processes.</p>
 <p>The public design goal is simple: <strong>keep controller authority persistent, but make ordinary job execution short-lived and bounded</strong>.</p>
 <h2 id="responsibility-split"><a class="header" href="#responsibility-split">Responsibility split</a></h2>
-<pre class="mermaid">flowchart LR
-    A[Repository demand] --&gt; B[Runner Controller]
-    B --&gt; C{Admission permitted?}
-    C -- no --&gt; D[Remain waiting or denied]
-    C -- yes --&gt; E[Short-lived worker]
-    E --&gt; F[One job]
-    F --&gt; G[Cleanup and reconciliation]
-    G --&gt; B
+<p><strong>Configure once. Execute on demand.</strong> GitHub integration automates the lifecycle of eligible disposable runners after initial repository configuration. Access credentials are replaceable and protected at rest; controller authority remains separate from job identity. Pull-request workflow rules can select relevant checks without requiring an idle worker per repository. Required verification remains independent of optional workflow selection.</p>
+<pre class="mermaid">flowchart TD
+    P[Pull request] --&gt; G[Relevant workflows]
+    G --&gt; F[Runner controller]
+    A[Operator or assistant request] -. planned .-&gt; S[Governed capability]
+    F --&gt; Q[Shared capacity admission]
+    S -. planned .-&gt; Q
+    R[Resource constraints] --&gt; Q
+    Q --&gt;|Admitted| W[Disposable worker]
+    Q --&gt;|Not admitted| D[No worker created]
+    W --&gt; E[Outcome and reconciliation]
 </pre>
 
+<p>Solid links describe the ordinary source-level CI architecture; dashed links are planned. Physical qualification remains deployment-specific.</p>
 <p>The controller owns lifecycle decisions and status. The worker owns one admitted job and then disappears.</p>
 <h2 id="why-not-keep-ordinary-runners-permanently-idle"><a class="header" href="#why-not-keep-ordinary-runners-permanently-idle">Why not keep ordinary runners permanently idle?</a></h2>
 <p>A permanently waiting worker carries more ambient state than Dubnium needs for ordinary CI demand. Short-lived workers reduce the amount of time job execution environments exist and make ownership easier to reason about.</p>
@@ -784,6 +825,7 @@ dubctl runners status --json
 <p>The goal is not to preserve a worker at all costs. The goal is to restore an explainable relationship between admitted work, owned resources, and observed runtime state.</p>
 <p>Ambiguous ownership should fail safely rather than guessing that an unknown worker can be reused or deleted.</p>
 <h2 id="queue-priority-does-not-create-authority"><a class="header" href="#queue-priority-does-not-create-authority">Queue priority does not create authority</a></h2>
+<p><strong>Resource-aware fair sharing.</strong> Eligible repositories share bounded execution capacity. Waiting repositories receive fair opportunities as capacity becomes available; an available worker slot alone does not guarantee admission. CPU, memory, storage capacity and I/O constraints apply. Ordering changes neither eligibility nor authorized scope. This is not a guarantee of equal resource allocations, weighted multi-resource scheduling or strict ordering of individual jobs.</p>
 <p>When multiple already-authorized jobs are waiting for bounded local capacity, ordering may decide which job receives the next available slot.</p>
 <p>Priority changes <strong>order</strong>, not eligibility. A lower-level workflow request cannot use queue manipulation to select another repository’s profile, stronger credentials, or additional capability.</p>
 <h2 id="faster-reproducible-ci-through-caching"><a class="header" href="#faster-reproducible-ci-through-caching">Faster reproducible CI through caching</a></h2>
@@ -793,6 +835,7 @@ dubctl runners status --json
 <h2 id="governed-integration-tests"><a class="header" href="#governed-integration-tests">Governed integration tests</a></h2>
 <p>A related workstream explores running bounded integration tests through the platform’s existing capability boundary rather than giving CI jobs unrestricted host or container access. This remains under implementation and qualification, not a generally available CI feature.</p>
 <h2 id="supervisor-mediated-ad-hoc-runners"><a class="header" href="#supervisor-mediated-ad-hoc-runners">Supervisor-mediated ad hoc runners</a></h2>
+<p>The planned direct-request origin would allow an authorized operator or assistant to submit a bounded workload specification independently of conventional CI. It is not a currently supported runner-start API.</p>
 <p>A planned complementary execution mode would allow an operator or authorized assistant to request a bounded engineering workload through the Supervisor without requiring a Git commit or conventional CI assignment. The intended outcome is short-lived isolated execution, explicit admission and resource limits, attributable results, and cleanup. Model participation is optional; deterministic workloads are equally useful.</p>
 <p>Conventional CI and on-demand work should be able to coexist within bounded capacity. Each request needs its own identity and authority. An ad hoc result does not automatically satisfy protected CI checks. Additional CI provider integrations and recursive workflow composition are longer-term research directions, not current support commitments. Each requires separate qualification.</p>
 <p>See <a href="#ai-and-automation">AI and Automation</a>.</p>
