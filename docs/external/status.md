@@ -54,6 +54,31 @@ Recent work spans several related outcomes:
 - **Observable automation:** portable event interoperability, operational status, and traceable outcomes are being expanded without making telemetry an authorization source.
 - **Resource-aware AI:** bounded usage concepts and local inference evaluations are active areas of exploration, not promised performance or deployed model offerings.
 
+### Capability families under design
+
+Dubnium is exploring the following user-facing capability families. This inventory describes intended outcomes and evaluation status, not installed services or a delivery schedule.
+
+| Capability family | Intended user-facing outcome | Direction |
+| --- | --- | --- |
+| Task management | Explore a common interface for organizing and tracking work across task-management tools. | Exploratory |
+| Scheduling | Define, inspect, and manage deferred or recurring work; evaluate optional integrations. | Experimental |
+| Time tracking | Record and review project effort with portable, user-controlled records. | Planned |
+| Workflow automation | Coordinate multi-step work and observe progress and outcomes. | Developing |
+| Repository and development operations | Aim to make scoped repository operations and reproducible development environments easier to use. | Developing |
+| Build and test execution | Aim to support bounded builds, integration tests, and on-demand engineering workloads. | Developing |
+| Model-assisted engineering | Evaluate optional model-assisted and specialist workflows for engineering tasks, without granting effect authority. | Experimental |
+| Model training and evaluation | Evaluate bounded training and candidate model artifacts; promotion and runtime activation are separate decisions. | Experimental |
+| Context and memory | Explore scoped reusable engineering context; context and memory do not confer authority. | Experimental |
+| Independent verification | Request functional and security checks and assess outcomes independently of the originating action. | Developing |
+| Operational observation | Inspect system and workload status and obtain attributable outcome evidence. | Developing |
+| System lifecycle and recovery | Support reviewed maintenance and recovery operations with explicit authorization and verification. | Developing |
+
+Exploratory denotes an evaluated or proposed direction; Planned denotes defined future work; Developing denotes ongoing engineering; Experimental denotes evolving interfaces or experimental capability work. These labels describe engineering direction, not implementation status or evidence of qualification. The outcomes listed are design goals, not a list of available operations. No operation is represented as qualified or available by this inventory.
+
+Task, scheduling, and time-tracking capabilities are intended to support replaceable integrations where practical. Scheduling has an experimental public contract; external adapters are not yet qualified. Task and time-tracking integrations remain design goals. Support may vary by service, and unsupported operations must remain explicit. A schedule, task, time-tracking record, model output, or specialist recommendation cannot authorize consequential operations. Independent authorization and verification remain separate from assistance and execution.
+
+Provider availability, interoperability, production readiness, and delivery dates are not implied.
+
 The strongest public artifacts are versioned contracts, synthetic examples, conformance tests, and reproducible demonstrations. Private infrastructure, operational incidents, implementation wiring, unpublished benchmark data, and policy internals are outside this book.
 
 See [Research foundations](research.md) for a ranked selection of relevant public literature.

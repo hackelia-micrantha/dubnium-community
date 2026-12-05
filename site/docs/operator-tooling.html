@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-007cc100.js";
+            window.path_to_searchindex_js = "searchindex-2f2833b9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-111e0900.js"></script>
@@ -214,6 +214,17 @@
 <p><code>dubctl runners</code> exposes bounded observation and control for self-hosted CI capacity. Its read-only status and watch surfaces report controller-owned state such as effective eligibility, capacity and occupancy, worker lifecycle, and reconciliation health instead of asking operators to infer runner state from labels or process lists.</p>
 <p>Runner admission remains policy-bound. Repository identity, capability profile, credentials, and resource envelope come from reviewed configuration; workflow-controlled input cannot select a stronger profile or another repository’s authority. Admitted jobs execute in short-lived workers and do not inherit the controller’s long-lived credentials.</p>
 <p>Administrative runner controls affect whether already-declared capacity may accept work. They do not edit the underlying registry, mint new capability, or turn a workflow request into authorization.</p>
+<h3 id="security-laboratory"><a class="header" href="#security-laboratory">Security laboratory</a></h3>
+<p>Dubnium provides a reproducible security-tooling environment for authorized diagnostics and controlled experiments. A trusted host shell and an isolated disposable test environment have different trust boundaries; the former must not be treated as containment. Isolated execution is implemented in source, with deployment qualification outstanding. Model-directed mobile security assessment remains research rather than a supported autonomous testing service. Use owned or explicitly authorized targets and synthetic test data.</p>
+<pre class="mermaid">flowchart TD
+    T[Reproducible tools] --&gt; H[Trusted host shell]
+    T --&gt; I[Isolated test environment]
+    I --&gt; V[Validate boundary]
+    V --&gt;|Valid| E[Bounded experiment]
+    V --&gt;|Invalid| D[Do not execute]
+    E --&gt; O[Validate outputs and reconcile]
+</pre>
+
 <h2 id="capability-clients"><a class="header" href="#capability-clients">Capability clients</a></h2>
 <p>A developing <code>capctl</code> interface provides a focused way to inspect the Capability Gateway without duplicating its policy decisions. Future clients, including approved MCP tools, may request a narrow governed capability rather than receiving blanket shell or host access.</p>
 <p>This is an evolving interface. The book does not present the client or external MCP access as a completed production integration.</p>

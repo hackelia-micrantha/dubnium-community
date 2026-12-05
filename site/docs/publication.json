@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "publication_id": "dubnium-book-494a28629a75eed3452f",
-  "content_digest": "sha256:494a28629a75eed3452f2280ff485d595095e2b8ea311fd48231f06262bb0a59",
+  "publication_id": "dubnium-book-4f0f73680b3ac75435ef",
+  "content_digest": "sha256:4f0f73680b3ac75435efbd5df7170778fae7bc7aee698e1bf9bcd6065a195996",
   "generator": "mdbook mdbook v0.5.4; mdbook-mermaid mdbook-mermaid 0.17.1",
-  "generated_at": "2026-11-26T06:16:22Z"
+  "generated_at": "2026-11-26T07:32:45Z"
 }
