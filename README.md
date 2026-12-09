@@ -2,13 +2,13 @@
 
 **Open contracts and conformance for reproducible, local-first, governed engineering.**
 
-Dubnium is an evolving agentic computing environment for the Micrantha Laboratory, developed to support its author's engineering and research alongside a team of AI agents. Its goals are safe, secure, repeatable, governed, composable and self-healing computing. This repository shares useful public contracts, conformance and research; it is not a mirror of any private production runtime.
+Dubnium is an evolving agentic computing environment and a platform for researching composable agentic systems. Its motivating use case is engineering and research at the Micrantha Laboratory alongside a team of AI agents, but its design is not restricted to that use case. Its goals are safe, secure, repeatable, governed, composable and self-healing computing. This repository shares useful public contracts, conformance and research; it is not a mirror of any private production runtime. Public assets retain their existing open-source license, while private implementations may be licensed separately under their applicable terms.
 
 **For engineers, collaborators and independent implementers:** see [Start here](#start-here) and [How to help Dubnium](#how-to-help-dubnium).
 
 ## Start here
 
-- [Project website](https://dubnium.micrantha.com/) — laboratory purpose, engineering progress and research.
+- [Project website](https://dubnium.micrantha.com/) — project purpose, engineering progress and composable agentic systems research.
 - [Research foundations](https://dubnium.micrantha.com/docs/research.html) — ranked public literature and research themes.
 - [Technical Overview](https://dubnium.micrantha.com/docs/) — architecture, component responsibilities and design trade-offs.
 - [Download the experimental Capability Gateway alpha bundle](https://github.com/hackelia-micrantha/dubnium-community/releases/tag/contract-v0.1.0-alpha.1) — contracts, manifest, checksums and SBOM.
