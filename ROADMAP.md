@@ -8,13 +8,13 @@ Reviewed: 2026-11-17
 
 This roadmap describes intended public work. It is not a compatibility promise, a private implementation plan, or a commitment to publish production internals.
 
-## Product outcomes
+## Engineering outcomes
 
 - **Now — qualify reproducible, bounded execution.** Complete acceptance of the first experimental contract bundle and gather repeatable integration evidence; do not imply a stable distribution.
-- **Next — make independent integration practical.** Improve public examples, conformance and interoperability with governed AI and self-hosted engineering workflows.
-- **Later — validate adoption and supported deployment opportunities.** Use feedback from developers and design partners to determine where reproducible endpoints, private AI and supported integrations justify further investment.
+- **Next — improve composability and verified operation.** Improve laboratory workflows, public examples, conformance and interoperability with governed AI and self-hosted engineering workflows.
+- **Later — explore reliable recovery and governed adaptation.** Use laboratory experience and independent feedback to evaluate self-healing, verified restoration and useful public integrations.
 
-These are directional outcomes, not dates, sales commitments, or claims of production qualification.
+These are directional outcomes for the laboratory, not dates, sales commitments, or claims of production qualification. Public contributions and independent reuse are welcome where the work proves useful.
 
 ## Current state
 
