@@ -7,6 +7,7 @@
   <meta name="description" content="Dubnium is an evolving agentic computing environment and research platform for safe, secure, repeatable, governed, composable and self-healing systems.">
   <title>Dubnium — Composable agentic systems</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -53,6 +54,67 @@
       --dubnium-intelligence: #e8eef4;
       --dubnium-runtime: #f3ecdf;
       --dubnium-evidence: #eee9f1;
+    }
+
+    :root[data-phyllotaxis-scheme="dark"] {
+      color-scheme: dark;
+      --phyllotaxis-color-canvas: #181a1b;
+      --phyllotaxis-color-surface: #222526;
+      --phyllotaxis-color-text: #eceeed;
+      --phyllotaxis-color-text-muted: #b9bfbd;
+      --phyllotaxis-color-border: #808987;
+      --phyllotaxis-color-link: #a8caff;
+      --phyllotaxis-color-link-visited: #d2b5f5;
+      --phyllotaxis-color-focus: #eceeed;
+      --phyllotaxis-color-selection: #375d87;
+      --phyllotaxis-color-selection-text: #ffffff;
+      --status-border: #d4b56c;
+      --dubnium-authority: #263a32;
+      --dubnium-intelligence: #283747;
+      --dubnium-runtime: #3b3428;
+      --dubnium-evidence: #392f40;
+    }
+
+    :root[data-phyllotaxis-scheme="dark"] .chip-warn,
+    :root[data-phyllotaxis-scheme="dark"] .status-callout strong,
+    :root[data-phyllotaxis-scheme="dark"] .status-callout p {
+      color: #e6c77d;
+    }
+
+    :root[data-phyllotaxis-scheme="dark"] .model-governance strong {
+      color: #a8dfbf;
+    }
+
+    :root[data-phyllotaxis-scheme="dark"] .roadmap-card:first-child {
+      border-top-color: #a8dfbf;
+    }
+
+    .theme-toggle {
+      grid-column: 3;
+      grid-row: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--phyllotaxis-color-text);
+      cursor: pointer;
+    }
+    .theme-toggle[hidden], .theme-settings[hidden] { display: none; }
+    .theme-icon { display: block; width: 24px; height: 24px; }
+    .theme-settings { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+    .theme-settings button {
+      min-height: 44px;
+      border: 0;
+      padding: .25rem .5rem;
+      background: transparent;
+      color: var(--phyllotaxis-color-link);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     * { box-sizing: border-box; }
@@ -137,9 +199,9 @@
     }
 
     .nav {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
       gap: var(--phyllotaxis-space-md);
       padding-block: var(--phyllotaxis-space-sm);
     }
@@ -179,6 +241,9 @@
     }
 
     .nav-links {
+      grid-column: 2;
+      grid-row: 1;
+      align-items: center;
       justify-content: flex-end;
       font-size: var(--phyllotaxis-type-meta-size);
     }
@@ -561,19 +626,22 @@
 
     .footer-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       gap: var(--phyllotaxis-space-md);
       align-items: baseline;
     }
 
     @media (max-width: 760px) {
-      .nav,
       .footer-row {
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .nav-links { justify-content: flex-start; }
+      .nav { grid-template-columns: minmax(0, 1fr) auto; }
+      .theme-toggle { grid-column: 2; grid-row: 1; justify-self: end; }
+      .nav { column-gap: .65rem; }
+      .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
 
       .hero-grid,
       .overview-band,
@@ -636,6 +704,7 @@
       .mark {
         border: 1px solid CanvasText;
       }
+      .theme-icon .inverse-dot { fill: Canvas; }
       #capabilities .evidence-card {
         border: 1px solid CanvasText;
       }
@@ -653,6 +722,14 @@
         <span class="mark" aria-hidden="true"><small>105</small>Db</span>
         <span>Dubnium</span>
       </a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 2a10 10 0 0 1 0 20 5 5 0 0 1 0-10 5 5 0 0 0 0-10Z" fill="currentColor"/>
+          <circle cx="12" cy="7" r="1.6" fill="currentColor"/>
+          <circle class="inverse-dot" cx="12" cy="17" r="1.6" fill="var(--phyllotaxis-color-canvas)"/>
+        </svg>
+      </button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#approach">Approach</a>
         <a href="#capabilities">Capabilities</a>
@@ -932,6 +1009,10 @@
   <footer>
     <div class="wrap footer-row">
       <span>Dubnium · An incubating Micrantha project</span>
+      <span class="theme-settings" id="theme-settings" hidden>
+        <button type="button" id="theme-system">Use system theme</button>
+        <span id="theme-state" role="status"></span>
+      </span>
       <nav class="footer-links" aria-label="Project links">
         <a href="https://github.com/hackelia-micrantha/dubnium-community">Community repository</a>
         <a href="https://github.com/hackelia-micrantha/dubnium-community/blob/main/ROADMAP.md">Roadmap</a>
