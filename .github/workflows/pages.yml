@@ -52,7 +52,9 @@ jobs:
         run: node --test tests/test_theme.cjs
 
       - name: Install locked public dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          test -z "$(git ls-files -- node_modules/ ':(glob)**/node_modules/**')"
+          npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Verify released Phyllotaxis assets
         run: |
@@ -61,4 +63,6 @@ jobs:
           cmp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
 
       - name: Validate Cloudflare static-assets deployment
-        run: npm exec --offline -- wrangler deploy --dry-run
+        run: |
+          test "$(node -p 'require("./node_modules/wrangler/package.json").version')" = 4.114.0
+          ./node_modules/.bin/wrangler deploy --dry-run

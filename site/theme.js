@@ -3,7 +3,8 @@
   const key = 'dubnium.theme';
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const themeColor = document.createElement('meta');
+  themeColor.name = 'theme-color';
   const normalize = value => value === 'light' || value === 'dark' ? value : 'system';
   let mode = 'system';
   try { mode = normalize(window.localStorage.getItem(key)); } catch { /* optional preference */ }
@@ -14,7 +15,13 @@
     const scheme = effectiveScheme();
     if (mode === 'system') delete root.dataset.phyllotaxisScheme;
     else root.dataset.phyllotaxisScheme = mode;
-    if (themeColor) themeColor.content = window.getComputedStyle(root).backgroundColor;
+    const canvas = window.getComputedStyle(root).backgroundColor;
+    if (canvas === 'transparent' || canvas === 'rgba(0, 0, 0, 0)') {
+      themeColor.remove();
+    } else {
+      themeColor.content = canvas;
+      if (!themeColor.isConnected) document.head.append(themeColor);
+    }
     const toggle = document.getElementById('theme-toggle');
     const state = document.getElementById('theme-state');
     if (toggle) toggle.setAttribute('aria-pressed', String(scheme === 'dark'));
