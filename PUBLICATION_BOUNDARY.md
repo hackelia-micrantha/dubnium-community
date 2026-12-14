@@ -54,6 +54,39 @@ There is exactly one deployment authority. GitHub Actions validates; Cloudflare 
 
 Cloudflare receives only the already-reviewed public repository content. It does not read from or fetch any private implementation repository.
 
+## Released Phyllotaxis CSS
+
+The landing page uses the exact public npm release of Chroma pinned in
+`package.json` and `package-lock.json`. Static assets remain directly servable
+without a bundler, React runtime, CDN or Cloudflare build-setting change.
+The two checked-in files under `site/assets/phyllotaxis/` are generated,
+byte-identical distribution artifacts, not independently maintained styles.
+For an approved dependency upgrade, install the locked dependencies with
+`npm ci --ignore-scripts --no-audit --no-fund`, then regenerate with:
+
+```sh
+chroma="$(node -p 'require.resolve("@micrantha/phyllotaxis/chroma.css")')"
+cp "$chroma" site/assets/phyllotaxis/chroma.css
+cp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
+```
+
+The existing public-site validation workflow compares both files against the
+locked package before its Wrangler dry run; dependency-only changes trigger
+the same workflow. Dubnium owns theme preference, local capability accents and
+layout; Chroma owns shared semantic values and scheme resolution.
+
+Without JavaScript, the landing page follows the browser's system color
+preference through Chroma, and the theme controls remain hidden. Browser
+chrome uses its native default rather than a potentially incorrect
+theme-color hint. With JavaScript, the hint follows the computed canvas
+color; when Chroma CSS is unavailable and the canvas is transparent, the
+hint is omitted. This is intentional progressive enhancement, not a second
+palette or a guarantee that the site is styled without its stylesheet.
+
+The Technical Overview remains independently generated and unchanged by
+this integration. Roll back the dependency, lock, generated assets and
+consumer changes together.
+
 ## Landing page versus Technical Overview
 
 The two surfaces have different jobs:

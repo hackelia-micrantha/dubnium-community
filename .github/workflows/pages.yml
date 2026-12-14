@@ -7,6 +7,9 @@ on:
       - "site/**"
       - "scripts/validate_publication.py"
       - "tests/test_validate_publication.py"
+      - "tests/test_theme.cjs"
+      - "package.json"
+      - "package-lock.json"
       - "wrangler.jsonc"
       - ".github/workflows/pages.yml"
   push:
@@ -15,6 +18,9 @@ on:
       - "site/**"
       - "scripts/validate_publication.py"
       - "tests/test_validate_publication.py"
+      - "tests/test_theme.cjs"
+      - "package.json"
+      - "package-lock.json"
       - "wrangler.jsonc"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -42,5 +48,21 @@ jobs:
       - name: Validate publication boundary
         run: python3 scripts/validate_publication.py
 
+      - name: Verify theme preference contract
+        run: node --test tests/test_theme.cjs
+
+      - name: Install locked public dependencies
+        run: |
+          test -z "$(git ls-files -- node_modules/ ':(glob)**/node_modules/**')"
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify released Phyllotaxis assets
+        run: |
+          chroma="$(node -p 'require.resolve("@micrantha/phyllotaxis/chroma.css")')"
+          cmp "$chroma" site/assets/phyllotaxis/chroma.css
+          cmp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
+
       - name: Validate Cloudflare static-assets deployment
-        run: npx --yes wrangler@4.114.0 deploy --dry-run
+        run: |
+          test "$(node -p 'require("./node_modules/wrangler/package.json").version')" = 4.114.0
+          ./node_modules/.bin/wrangler deploy --dry-run

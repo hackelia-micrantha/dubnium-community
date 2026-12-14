@@ -32,3 +32,6 @@ secrets.yml
 *.pfx
 *.jks
 *.keystore
+
+# Local npm install (only reviewed static assets are published).
+node_modules/

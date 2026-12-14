@@ -3,15 +3,25 @@
   const key = 'dubnium.theme';
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const themeColor = document.createElement('meta');
+  themeColor.name = 'theme-color';
   const normalize = value => value === 'light' || value === 'dark' ? value : 'system';
   let mode = 'system';
   try { mode = normalize(window.localStorage.getItem(key)); } catch { /* optional preference */ }
 
+  const effectiveScheme = () => mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+
   function apply() {
-    const scheme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
-    root.dataset.phyllotaxisScheme = scheme;
-    if (themeColor) themeColor.content = scheme === 'dark' ? '#181a1b' : '#ffffff';
+    const scheme = effectiveScheme();
+    if (mode === 'system') delete root.dataset.phyllotaxisScheme;
+    else root.dataset.phyllotaxisScheme = mode;
+    const canvas = window.getComputedStyle(root).backgroundColor;
+    if (canvas === 'transparent' || canvas === 'rgba(0, 0, 0, 0)') {
+      themeColor.remove();
+    } else {
+      themeColor.content = canvas;
+      if (!themeColor.isConnected) document.head.append(themeColor);
+    }
     const toggle = document.getElementById('theme-toggle');
     const state = document.getElementById('theme-state');
     if (toggle) toggle.setAttribute('aria-pressed', String(scheme === 'dark'));
@@ -40,7 +50,7 @@
     const toggle = document.getElementById('theme-toggle');
     const reset = document.getElementById('theme-system');
     if (!settings || !toggle || !reset) return;
-    toggle.addEventListener('click', () => select(root.dataset.phyllotaxisScheme === 'dark' ? 'light' : 'dark'));
+    toggle.addEventListener('click', () => select(effectiveScheme() === 'dark' ? 'light' : 'dark'));
     reset.addEventListener('click', () => select('system'));
     apply();
     toggle.hidden = false;
