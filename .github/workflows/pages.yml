@@ -56,7 +56,8 @@ jobs:
 
       - name: Verify released Phyllotaxis assets
         run: |
-          cmp node_modules/@micrantha/phyllotaxis/dist/chroma.css site/assets/phyllotaxis/chroma.css
+          chroma="$(node -p 'require.resolve("@micrantha/phyllotaxis/chroma.css")')"
+          cmp "$chroma" site/assets/phyllotaxis/chroma.css
           cmp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
 
       - name: Validate Cloudflare static-assets deployment

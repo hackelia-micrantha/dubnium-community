@@ -8,15 +8,15 @@ function setup({dark=false,stored=null,blocked=false}={}){
  let ready=false;
  const media={matches:dark,addEventListener:(k,f)=>handlers.media=f};
  const document={documentElement:root,querySelector:()=>meta,getElementById:id=>ready?elements[id]:null,addEventListener:(k,f)=>handlers[k]=f};
- const window={matchMedia:()=>media,localStorage:storage,addEventListener:(k,f)=>listeners[k]=f};
+ const window={matchMedia:()=>media,localStorage:storage,addEventListener:(k,f)=>listeners[k]=f,getComputedStyle:element=>{assert.equal(element,root);return {backgroundColor:(root.dataset.phyllotaxisScheme??(media.matches?'dark':'light'))==='dark'?'rgb(18, 19, 20)':'rgb(253, 254, 255)'}}};
  vm.runInNewContext(code,{window,document});ready=true;handlers.DOMContentLoaded();
  return {root,meta,elements,values,media,storage,handlers,listeners};
 }
 const scheme=x=>x.root.dataset.phyllotaxisScheme;
-let x=setup();assert.equal(scheme(x),undefined);assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'false');assert.equal(x.elements['theme-toggle'].hidden,false);console.log('PASS light initialization and visible control');
-x=setup({dark:true});assert.equal(scheme(x),undefined);assert.equal(x.meta.content,'#111111');assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'true');console.log('PASS dark system initialization');
-x.elements['theme-toggle'].click();assert.equal(scheme(x),'light');assert.equal(x.values.get('dubnium.theme'),'light');x.media.matches=false;x.handlers.media();x.media.matches=true;x.handlers.media();assert.equal(scheme(x),'light');console.log('PASS explicit override and OS changes');
-x.elements['theme-system'].click();assert.equal(scheme(x),undefined);assert.equal(x.values.has('dubnium.theme'),false);x.elements['theme-system'].click();assert.equal(scheme(x),undefined);x.media.matches=false;x.handlers.media();assert.equal(scheme(x),undefined);assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'false');console.log('PASS system reset, idempotence and live changes');
+let x=setup();assert.equal(scheme(x),undefined);assert.equal(x.meta.content,'rgb(253, 254, 255)');assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'false');assert.equal(x.elements['theme-toggle'].hidden,false);console.log('PASS light initialization and visible control');
+x=setup({dark:true});assert.equal(scheme(x),undefined);assert.equal(x.meta.content,'rgb(18, 19, 20)');assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'true');console.log('PASS dark system initialization');
+x.elements['theme-toggle'].click();assert.equal(scheme(x),'light');assert.equal(x.meta.content,'rgb(253, 254, 255)');assert.equal(x.values.get('dubnium.theme'),'light');x.media.matches=false;x.handlers.media();x.media.matches=true;x.handlers.media();assert.equal(scheme(x),'light');console.log('PASS explicit override and OS changes');
+x.elements['theme-system'].click();assert.equal(scheme(x),undefined);assert.equal(x.values.has('dubnium.theme'),false);x.elements['theme-system'].click();assert.equal(scheme(x),undefined);x.media.matches=false;x.handlers.media();assert.equal(scheme(x),undefined);assert.equal(x.meta.content,'rgb(253, 254, 255)');assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'false');console.log('PASS system reset, idempotence and live changes');
 x=setup({dark:false,stored:'dark'});assert.equal(scheme(x),'dark');x.listeners.storage({key:'dubnium.theme',newValue:'light',storageArea:x.storage});assert.equal(scheme(x),'light');x.listeners.storage({key:null,newValue:null,storageArea:x.storage});assert.equal(scheme(x),undefined);console.log('PASS persisted preference and cross-tab reset');
 x=setup({dark:true,stored:'invalid'});assert.equal(scheme(x),undefined);assert.equal(x.elements['theme-toggle'].attrs['aria-pressed'],'true');console.log('PASS invalid preference fallback');
 x=setup({blocked:true});x.elements['theme-toggle'].click();assert.equal(scheme(x),'dark');x.elements['theme-system'].click();assert.equal(scheme(x),undefined);console.log('PASS blocked storage fallback');

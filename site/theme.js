@@ -14,7 +14,7 @@
     const scheme = effectiveScheme();
     if (mode === 'system') delete root.dataset.phyllotaxisScheme;
     else root.dataset.phyllotaxisScheme = mode;
-    if (themeColor) themeColor.content = scheme === 'dark' ? '#111111' : '#ffffff';
+    if (themeColor) themeColor.content = window.getComputedStyle(root).backgroundColor;
     const toggle = document.getElementById('theme-toggle');
     const state = document.getElementById('theme-state');
     if (toggle) toggle.setAttribute('aria-pressed', String(scheme === 'dark'));

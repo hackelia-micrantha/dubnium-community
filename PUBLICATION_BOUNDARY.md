@@ -65,7 +65,8 @@ For an approved dependency upgrade, install the locked dependencies with
 `npm ci --ignore-scripts --no-audit --no-fund`, then regenerate with:
 
 ```sh
-cp node_modules/@micrantha/phyllotaxis/dist/chroma.css site/assets/phyllotaxis/chroma.css
+chroma="$(node -p 'require.resolve("@micrantha/phyllotaxis/chroma.css")')"
+cp "$chroma" site/assets/phyllotaxis/chroma.css
 cp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
 ```
 
