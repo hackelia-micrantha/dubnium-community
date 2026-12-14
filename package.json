@@ -10,7 +10,7 @@
     "preview": "wrangler versions upload"
   },
   "devDependencies": {
-    "wrangler": "4.114.0"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
     "@micrantha/phyllotaxis": "0.1.0-alpha.3"
