@@ -54,6 +54,29 @@ There is exactly one deployment authority. GitHub Actions validates; Cloudflare 
 
 Cloudflare receives only the already-reviewed public repository content. It does not read from or fetch any private implementation repository.
 
+## Released Phyllotaxis CSS
+
+The landing page uses the exact public npm release of Chroma pinned in
+`package.json` and `package-lock.json`. Static assets remain directly servable
+without a bundler, React runtime, CDN or Cloudflare build-setting change.
+The two checked-in files under `site/assets/phyllotaxis/` are generated,
+byte-identical distribution artifacts, not independently maintained styles.
+For an approved dependency upgrade, install the locked dependencies with
+`npm ci --ignore-scripts --no-audit --no-fund`, then regenerate with:
+
+```sh
+cp node_modules/@micrantha/phyllotaxis/dist/chroma.css site/assets/phyllotaxis/chroma.css
+cp node_modules/@micrantha/phyllotaxis/LICENSE site/assets/phyllotaxis/LICENSE.txt
+```
+
+The existing public-site validation workflow compares both files against the
+locked package before its Wrangler dry run; dependency-only changes trigger
+the same workflow. Dubnium owns theme preference, local capability accents and
+layout; Chroma owns shared semantic values and scheme resolution. The
+Technical Overview remains independently generated and unchanged by this
+integration. Roll back the dependency, lock, generated assets and consumer
+changes together.
+
 ## Landing page versus Technical Overview
 
 The two surfaces have different jobs:
