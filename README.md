@@ -2,7 +2,7 @@
 
 **Open contracts and conformance for reproducible, local-first, governed engineering.**
 
-Dubnium is an evolving agentic computing environment and a platform for researching composable agentic systems. Its motivating use case is engineering and research at the Micrantha Laboratory alongside a team of AI agents, but its design is not restricted to that use case. Its goals are safe, secure, repeatable, governed, composable and self-healing computing. This repository shares useful public contracts, conformance and research; it is not a mirror of any private production runtime. Public assets retain their existing open-source license, while private implementations may be licensed separately under their applicable terms.
+Dubnium is an evolving NixOS-based computing environment and a platform for researching composable agentic systems. Its motivating use case is engineering and research at the Micrantha Laboratory alongside a team of AI agents, but its design is not restricted to that use case. Its goals are safe, secure and repeatable computing through declarative system operation, staged self-healing, composable governed agents and bounded graphical desktop interaction. This repository shares useful public contracts, conformance and research; it is not a mirror of any private production runtime. Public assets retain their existing open-source license, while private implementations may be licensed separately under their applicable terms.
 
 **For engineers, collaborators and independent implementers:** see [Start here](#start-here) and [How to help Dubnium](#how-to-help-dubnium).
 
@@ -36,6 +36,7 @@ Dubnium's architectural scope extends beyond a workstation and AI runtime:
 
 - [**Governed execution and cryptographic identity**](https://dubnium.micrantha.com/docs/governance.html) — bound requests, decisions, identity and effects; experimental Capability Gateway conformance.
 - [**Operator experience**](https://dubnium.micrantha.com/docs/operator-tooling.html) — composable CLI tools, experimental operator authentication, and mobile/web operator direction.
+- **Governed desktop interaction** — exploratory AI-assisted interaction with graphical applications in the Wayland ecosystem, including Hyprland, while preserving operator control. No qualified desktop controller is claimed.
 - [**Intelligence and automation**](https://dubnium.micrantha.com/docs/ai-and-automation.html) — local-first inference, model selection, memory, scheduling and advisory classification/prediction; multi-GPU and token-efficiency work remains under evaluation.
 - [**Reproducible infrastructure and adaptive CI**](https://dubnium.micrantha.com/docs/runner-controller.html) — project-local Nix environments, trusted cache reuse, short-lived workers, resource-aware admission and developing dynamic CI planning.
 - [**Supervisor-mediated ad hoc execution**](https://dubnium.micrantha.com/docs/runner-controller.html#supervisor-mediated-ad-hoc-runners) — planned bounded on-demand workloads independent of conventional CI assignment.
