@@ -12,7 +12,7 @@ This roadmap describes intended public work. It is not a compatibility promise, 
 
 - **Now — qualify reproducible, bounded execution.** Complete acceptance of the first experimental contract bundle and gather repeatable integration evidence; do not imply a stable distribution.
 - **Next — improve composability and verified operation.** Research composable agentic systems and improve practical workflows, public examples, conformance and interoperability with governed AI and self-hosted engineering workflows.
-- **Later — explore reliable recovery and governed adaptation.** Use laboratory experience and independent feedback to evaluate composability, self-healing, verified restoration and useful public integrations.
+- **Later — explore reliable recovery and governed adaptation.** Use laboratory experience and independent feedback to evaluate composability, self-healing, verified restoration, governed graphical desktop interaction and useful public integrations.
 
 These are directional engineering and research outcomes, informed by the laboratory's use case, not dates, sales commitments, or claims of production qualification. Public contributions and independent reuse are welcome where the work proves useful.
 
