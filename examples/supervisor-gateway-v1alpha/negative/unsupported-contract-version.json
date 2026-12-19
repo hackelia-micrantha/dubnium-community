@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/InvalidResponsesRequestExample",
   "request": {
-    "model": "apex",
+    "model": "supervisor",
     "input": "Example.",
     "dubnium": {
       "contract_version": "dubnium.llm-gateway.v2"

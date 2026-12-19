@@ -6,7 +6,7 @@
       "id": "resp_example",
       "object": "response",
       "status": "in_progress",
-      "model": "apex",
+      "model": "supervisor",
       "output": [],
       "dubnium": {
         "memory": {
@@ -24,7 +24,7 @@
         },
         "execution": {
           "contract_version": "dubnium.llm-gateway.v1",
-          "requested_alias": "apex",
+          "requested_alias": "supervisor",
           "resolved": {
             "provider": "local",
             "route": "supervisor/example",
@@ -45,7 +45,7 @@
           "request_id": "33333333-3333-4333-8333-333333333333",
           "supervisor": {
             "execution_id": "44444444-4444-4444-8444-444444444444",
-            "requested_alias": "apex",
+            "requested_alias": "supervisor",
             "route": "supervisor/example"
           },
           "specialist": {

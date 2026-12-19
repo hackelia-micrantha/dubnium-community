@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesRequestExample",
   "request": {
-    "model": "apex",
+    "model": "supervisor",
     "input": "Call the fixture tool.",
     "tools": [
       {
