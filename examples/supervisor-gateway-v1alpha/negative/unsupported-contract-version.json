@@ -1,13 +1,8 @@
 {
-  "$schema": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/InvalidChatRequestExample",
+  "$schema": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/InvalidResponsesRequestExample",
   "request": {
     "model": "supervisor",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Example."
-      }
-    ],
+    "input": "Example.",
     "dubnium": {
       "contract_version": "dubnium.llm-gateway.v2"
     }

@@ -1,9 +1,26 @@
 {
-  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/StreamMetadataExample",
-  "event": {
-    "object": "chat.completion.chunk",
+  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesResponseExample",
+  "response": {
+    "id": "resp_example",
+    "object": "response",
+    "status": "completed",
     "model": "supervisor",
-    "choices": [],
+    "output": [
+      {
+        "id": "msg_example",
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Fictional summary.",
+            "annotations": []
+          }
+        ]
+      }
+    ],
+    "output_text": "Fictional summary.",
     "dubnium": {
       "memory": {
         "status": "used",
@@ -17,6 +34,10 @@
         "logicalName": "analysis-specialist",
         "modelClass": "bounded-analysis",
         "providerClass": "local-only"
+      },
+      "authority": {
+        "model_role": "proposal_only",
+        "specialist_integration": "deterministic_seam_reserved"
       },
       "execution": {
         "contract_version": "dubnium.llm-gateway.v1",

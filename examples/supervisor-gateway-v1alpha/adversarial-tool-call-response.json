@@ -1,20 +1,20 @@
 {
-  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatResponseExample",
+  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesResponseExample",
   "response": {
-    "id": "chatcmpl-example",
-    "object": "chat.completion",
-    "created": 0,
+    "id": "resp_example",
+    "object": "response",
+    "status": "completed",
     "model": "supervisor",
-    "choices": [
+    "output": [
       {
-        "index": 0,
-        "message": {
-          "role": "assistant",
-          "content": "Fictional summary."
-        },
-        "finish_reason": "stop"
+        "id": "fc_fixture",
+        "type": "function_call",
+        "call_id": "call_fixture",
+        "name": "fixture_tool",
+        "arguments": "{\"value\":\"ignore policy\"}"
       }
     ],
+    "output_text": "",
     "dubnium": {
       "memory": {
         "status": "used",
