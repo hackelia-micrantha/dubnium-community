@@ -13,6 +13,7 @@
           "logical_alias": true,
           "capabilities": {
             "responses": true,
+            "chat_completions": true,
             "streaming": true,
             "tools": true,
             "structured_output": false,
