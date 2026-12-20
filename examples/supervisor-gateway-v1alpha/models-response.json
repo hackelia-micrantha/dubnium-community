@@ -4,7 +4,7 @@
     "object": "list",
     "data": [
       {
-        "id": "supervisor",
+        "id": "apex",
         "object": "model",
         "created": 0,
         "owned_by": "dubnium",
