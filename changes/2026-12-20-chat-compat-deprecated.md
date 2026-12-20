@@ -19,6 +19,7 @@ The canonical alias is `apex`. `supervisor` is accepted only as deprecated compa
 
 - Add `/v1/chat/completions` alongside `/v1/responses`; do not remove or alter the Responses profiles, examples, or operations.
 - Accept `messages` with system, developer, user, and assistant roles and string or text-part content.
+- Require each message's `role` and `content`, constrain roles to the documented chat roles, and constrain content to a string or `text` parts.
 - Accept `max_tokens` or `max_completion_tokens`, `temperature`, `top_p`, and `stop`.
 - Serialize chat turns into canonical `input` and caller instructions after the gateway's immutable policy.
 - Return an OpenAI-shaped `chat.completion` with one choice and a sanitized `dubnium` extension.

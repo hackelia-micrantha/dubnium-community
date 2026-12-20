@@ -107,6 +107,30 @@ class ContractBundleTests(unittest.TestCase):
         self.assertNotIn("maxLength", prompt)
         self.assertIn("truncates", prompt["description"])
 
+    def test_chat_message_schema_is_text_only(self) -> None:
+        schema = json.loads(
+            (
+                ROOT / "schemas/v1alpha/supervisor-gateway.schema.json"
+            ).read_text(encoding="utf-8")
+        )
+        message = schema["$defs"]["ChatMessage"]
+        self.assertEqual(["role", "content"], message["required"])
+        self.assertFalse(message["additionalProperties"])
+        self.assertEqual(
+            ["system", "developer", "user", "assistant"],
+            message["properties"]["role"]["enum"],
+        )
+        content = message["properties"]["content"]
+        self.assertEqual("string", content["oneOf"][0]["type"])
+        self.assertEqual(1, content["oneOf"][1]["minItems"])
+        self.assertEqual(
+            "#/$defs/TextContentPart", content["oneOf"][1]["items"]["$ref"]
+        )
+        part = schema["$defs"]["TextContentPart"]
+        self.assertEqual(["type", "text"], part["required"])
+        self.assertEqual("text", part["properties"]["type"]["const"])
+        self.assertFalse(part["additionalProperties"])
+
     def test_scheduler_history_is_bounded_and_classified(self) -> None:
         schema = json.loads(
             (ROOT / "schemas/v1alpha/scheduler.schema.json").read_text(
