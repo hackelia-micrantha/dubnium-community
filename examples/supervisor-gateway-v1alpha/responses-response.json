@@ -1,20 +1,26 @@
 {
-  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatResponseExample",
+  "$schema": "../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesResponseExample",
   "response": {
-    "id": "chatcmpl-example",
-    "object": "chat.completion",
-    "created": 0,
-    "model": "supervisor",
-    "choices": [
+    "id": "resp_example",
+    "object": "response",
+    "status": "completed",
+    "model": "apex",
+    "output": [
       {
-        "index": 0,
-        "message": {
-          "role": "assistant",
-          "content": "Fictional summary."
-        },
-        "finish_reason": "stop"
+        "id": "msg_example",
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Fictional summary.",
+            "annotations": []
+          }
+        ]
       }
     ],
+    "output_text": "Fictional summary.",
     "dubnium": {
       "memory": {
         "status": "used",
@@ -35,7 +41,7 @@
       },
       "execution": {
         "contract_version": "dubnium.llm-gateway.v1",
-        "requested_alias": "supervisor",
+        "requested_alias": "apex",
         "resolved": {
           "provider": "local",
           "route": "supervisor/example",
@@ -56,7 +62,7 @@
         "request_id": "33333333-3333-4333-8333-333333333333",
         "supervisor": {
           "execution_id": "44444444-4444-4444-8444-444444444444",
-          "requested_alias": "supervisor",
+          "requested_alias": "apex",
           "route": "supervisor/example"
         },
         "specialist": {

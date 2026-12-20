@@ -1,12 +1,7 @@
 {
-  "$schema": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/InvalidChatRequestExample",
+  "$schema": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/InvalidResponsesRequestExample",
   "request": {
     "model": "PRIVATE MODEL",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Example."
-      }
-    ]
+    "input": "Example."
   }
 }

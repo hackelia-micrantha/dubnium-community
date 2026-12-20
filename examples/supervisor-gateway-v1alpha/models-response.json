@@ -4,7 +4,7 @@
     "object": "list",
     "data": [
       {
-        "id": "supervisor",
+        "id": "apex",
         "object": "model",
         "created": 0,
         "owned_by": "dubnium",
@@ -12,9 +12,9 @@
           "contract_version": "dubnium.llm-gateway.v1",
           "logical_alias": true,
           "capabilities": {
-            "chat_completions": true,
+            "responses": true,
             "streaming": true,
-            "tools": false,
+            "tools": true,
             "structured_output": false,
             "deterministic_seed": false,
             "sampling_parameters": [

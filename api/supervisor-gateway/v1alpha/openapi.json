@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.2",
   "info": {
-    "title": "Dubnium Supervisor LLM Gateway API",
+    "title": "Dubnium Supervisor Gateway API",
     "version": "0.1.0",
-    "description": "Experimental OpenAI-compatible subset exposed by the packaged Dubnium supervisor gateway. The gateway resolves a logical model alias, negotiates dubnium.llm-gateway.v1 capabilities, attaches scoped read-only memory evidence, performs bounded specialist delegation, and emits gateway-authored execution identity and optional delegation lineage. Model and specialist output remains proposal-only. The current service does not enforce inbound authentication."
+    "description": "OpenAI Responses API wire contract with the experimental Dubnium profile for logical model routing, memory, specialist scheduling, callbacks, identity, and execution evidence. The gateway does not enforce inbound authentication."
   },
   "servers": [
     {
@@ -19,7 +19,7 @@
       "name": "Models"
     },
     {
-      "name": "Chat"
+      "name": "Responses"
     }
   ],
   "paths": {
@@ -65,45 +65,45 @@
         }
       }
     },
-    "/v1/chat/completions": {
+    "/v1/responses": {
       "post": {
-        "operationId": "createSupervisorChatCompletion",
+        "operationId": "createSupervisorResponse",
         "tags": [
-          "Chat"
+          "Responses"
         ],
-        "summary": "Create a contract-negotiated supervisor chat completion",
-        "description": "The model must exactly match the logical alias returned by /v1/models. Unavailable capabilities are rejected before backend dispatch. tools and response_format are not accepted. Non-streaming responses include trusted execution metadata and optional delegation lineage. Streaming responses begin with one gateway-authored metadata event followed by sanitized backend events.",
+        "summary": "Create a supervisor response",
+        "description": "Uses the OpenAI Responses API wire contract. The model must exactly match the logical alias returned by /v1/models. Unsupported Dubnium capability requirements are rejected before backend dispatch. Function definitions and returned function_call items are forwarded as untrusted proposals and are never executed. Non-streaming responses include trusted execution metadata; streaming responses attach trusted Dubnium metadata to response.created and sanitize backend events.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ChatCompletionRequest"
+                "$ref": "#/components/schemas/ResponsesRequestProfile"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ChatCompletionRequest"
+                "$ref": "#/components/schemas/ResponsesRequestProfile"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "JSON completion or Server-Sent Events.",
+            "description": "OpenAI Responses JSON object or named Server-Sent Events.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ChatCompletionResponse"
+                  "$ref": "#/components/schemas/ResponsesResponseProfile"
                 }
               },
               "text/event-stream": {
                 "schema": {
                   "type": "string"
                 },
-                "description": "The first data event validates against the referenced canonical metadata-event schema. Subsequent backend events have model names rewritten and backend-authored dubnium metadata removed.",
+                "description": "Named OpenAI Responses events. The response.created payload includes trusted Dubnium metadata; subsequent backend events have model identity rewritten and backend-authored Dubnium metadata removed.",
                 "x-dubnium-first-event-schema": {
-                  "$ref": "#/components/schemas/StreamMetadataEvent"
+                  "$ref": "#/components/schemas/ResponseCreatedEvent"
                 }
               }
             }
@@ -135,9 +135,6 @@
       "ErrorDubnium": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ErrorDubnium"
       },
-      "ChatMessage": {
-        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatMessage"
-      },
       "SpecialistRequest": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/SpecialistRequest"
       },
@@ -146,9 +143,6 @@
       },
       "DubniumRequestMetadata": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/DubniumRequestMetadata"
-      },
-      "ChatCompletionRequest": {
-        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatCompletionRequest"
       },
       "AliasCapabilities": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/AliasCapabilities"
@@ -186,11 +180,17 @@
       "DubniumResponseMetadata": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/DubniumResponseMetadata"
       },
-      "ChatCompletionResponse": {
-        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatCompletionResponse"
+      "ResponsesRequestProfile": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesRequestProfile"
       },
-      "StreamMetadataEvent": {
-        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/StreamMetadataEvent"
+      "ResponsesResponseProfile": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponsesResponseProfile"
+      },
+      "ResponseCreatedEvent": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ResponseCreatedEvent"
+      },
+      "StreamDubniumMetadata": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/StreamDubniumMetadata"
       }
     },
     "responses": {
