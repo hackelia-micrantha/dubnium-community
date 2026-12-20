@@ -186,12 +186,16 @@
           "examples/supervisor-gateway-v1alpha/responses-response.json",
           "examples/supervisor-gateway-v1alpha/adversarial-tool-call-response.json",
           "examples/supervisor-gateway-v1alpha/response-created-event.json",
-          "examples/supervisor-gateway-v1alpha/error-response.json"
+          "examples/supervisor-gateway-v1alpha/error-response.json",
+          "examples/supervisor-gateway-v1alpha/chat-request.json",
+          "examples/supervisor-gateway-v1alpha/chat-response.json"
         ],
         "negative": [
           "examples/supervisor-gateway-v1alpha/negative/response-format-request.json",
           "examples/supervisor-gateway-v1alpha/negative/unsupported-contract-version.json",
-          "examples/supervisor-gateway-v1alpha/negative/invalid-alias.json"
+          "examples/supervisor-gateway-v1alpha/negative/invalid-alias.json",
+          "examples/supervisor-gateway-v1alpha/negative/tools-request.json",
+          "examples/supervisor-gateway-v1alpha/negative/chat-response-format-request.json"
         ]
       },
       "operations": {
@@ -207,6 +211,11 @@
           "examples/supervisor-gateway-v1alpha/responses-response.json",
           "examples/supervisor-gateway-v1alpha/adversarial-tool-call-response.json",
           "examples/supervisor-gateway-v1alpha/response-created-event.json",
+          "examples/supervisor-gateway-v1alpha/error-response.json"
+        ],
+        "createSupervisorChatCompletion": [
+          "examples/supervisor-gateway-v1alpha/chat-request.json",
+          "examples/supervisor-gateway-v1alpha/chat-response.json",
           "examples/supervisor-gateway-v1alpha/error-response.json"
         ]
       },
@@ -236,7 +245,13 @@
         "ResponsesRequestExample",
         "ResponsesResponseExample",
         "ResponseCreatedEventExample",
-        "InvalidResponsesRequestExample"
+        "InvalidResponsesRequestExample",
+        "ChatMessage",
+        "ChatCompletionRequest",
+        "ChatCompletionResponse",
+        "ChatRequestExample",
+        "ChatResponseExample",
+        "InvalidChatRequestExample"
       ],
       "schema_bindings": [
         {
@@ -338,13 +353,26 @@
         {
           "schema_pointer": "#/$defs/ResponseCreatedEvent",
           "openapi_pointer": "#/paths/~1v1~1responses/post/responses/200/content/text~1event-stream/x-dubnium-first-event-schema"
+        },
+        {
+          "schema_pointer": "#/$defs/ChatMessage",
+          "openapi_pointer": "#/components/schemas/ChatMessage"
+        },
+        {
+          "schema_pointer": "#/$defs/ChatCompletionRequest",
+          "openapi_pointer": "#/components/schemas/ChatCompletionRequest"
+        },
+        {
+          "schema_pointer": "#/$defs/ChatCompletionResponse",
+          "openapi_pointer": "#/components/schemas/ChatCompletionResponse"
         }
       ],
       "openapi_expectations": {
         "paths": [
           "/healthz",
           "/v1/models",
-          "/v1/responses"
+          "/v1/responses",
+          "/v1/chat/completions"
         ],
         "components": [
           "ResponsesRequestProfile",
@@ -354,7 +382,10 @@
           "DelegationLineage",
           "Error",
           "ResponsesResponseProfile",
-          "ResponseCreatedEvent"
+          "ResponseCreatedEvent",
+          "ChatMessage",
+          "ChatCompletionRequest",
+          "ChatCompletionResponse"
         ],
         "assertions": [
           {
@@ -384,6 +415,22 @@
           },
           {
             "pointer": "#/paths/~1v1~1chat~1completions",
+            "operator": "present"
+          },
+          {
+            "pointer": "#/components/schemas/ChatCompletionRequest/properties/tools",
+            "operator": "absent"
+          },
+          {
+            "pointer": "#/components/schemas/ChatCompletionRequest/properties/response_format",
+            "operator": "absent"
+          },
+          {
+            "pointer": "#/paths/~1v1~1chat~1completions/post/responses/501",
+            "operator": "present"
+          },
+          {
+            "pointer": "#/paths/~1v1~1chat~1completions/post/responses/200/content/text~1event-stream",
             "operator": "absent"
           }
         ]

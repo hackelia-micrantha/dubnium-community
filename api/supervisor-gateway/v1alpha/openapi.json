@@ -65,6 +65,59 @@
         }
       }
     },
+    "/v1/chat/completions": {
+      "post": {
+        "operationId": "createSupervisorChatCompletion",
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Create a deprecated, non-streaming text-only chat completion",
+        "description": "DEPRECATED compatibility adapter. Use /v1/responses for new integrations. The model must exactly match the logical alias returned by /v1/models; supervisor resolves to apex. This slice is non-streaming and text-only. tools, response_format, streaming, structured output, logprobs, and other chat-only fields are rejected before backend dispatch. Unsupported chat-only features return 501 not_implemented. Non-streaming responses include trusted execution metadata and optional delegation lineage. /v1/responses rejects chat-shaped messages/max_tokens.",
+        "x-dubnium-deprecated": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatCompletionRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatCompletionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON chat completion. Streaming is not implemented in this compatibility slice.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "501": {
+            "$ref": "#/components/responses/NotImplemented"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
     "/v1/responses": {
       "post": {
         "operationId": "createSupervisorResponse",
@@ -143,6 +196,15 @@
       },
       "DubniumRequestMetadata": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/DubniumRequestMetadata"
+      },
+      "ChatCompletionRequest": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatCompletionRequest"
+      },
+      "ChatMessage": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatMessage"
+      },
+      "ChatCompletionResponse": {
+        "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/ChatCompletionResponse"
       },
       "AliasCapabilities": {
         "$ref": "../../../schemas/v1alpha/supervisor-gateway.schema.json#/$defs/AliasCapabilities"
@@ -226,6 +288,16 @@
       },
       "ServiceUnavailable": {
         "description": "The approved model route, required memory service, or configured specialist runner is unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotImplemented": {
+        "description": "A chat-only feature is not implemented in this compatibility slice (for example streaming).",
         "content": {
           "application/json": {
             "schema": {

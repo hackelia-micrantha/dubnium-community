@@ -15,7 +15,8 @@ Dubnium extension and service-specific guarantees.
 The packaged executable is
 `supervisor-gateway = dubnium_supervisor_gateway.lineage_app:main`. The public
 service endpoints are `GET /healthz`, `GET /v1/models`, and `POST
-/v1/responses`. Chat Completions is not exposed as a compatibility endpoint.
+/v1/responses`. `POST /v1/chat/completions` is a deprecated Dubnium/Sage
+compatibility adapter; it is non-streaming and text-only in this slice.
 
 The canonical machine-readable artifacts are:
 
@@ -44,8 +45,9 @@ them; forwarding does not authorize another component to execute one.
 `GET /v1/models` returns the configured logical alias rather than a private
 provider or model path. Its Dubnium extension declares contract version
 `dubnium.llm-gateway.v1`, logical-alias status, and the current capability
-posture: Responses and streaming enabled; non-executing function tools
-enabled; structured output and deterministic seed disabled; sampling
+posture: Responses streaming and non-executing function tools enabled; deprecated
+non-streaming/text-only Chat Completions adapter enabled; Chat Completions
+streaming, tools, structured output, and deterministic seed disabled; sampling
 parameters `temperature` and `top_p`; supervisor-specialist topology;
 local-only privacy class; and resolved-execution evidence.
 
@@ -69,7 +71,19 @@ Requests requiring those capabilities MUST be rejected. llama.cpp-specific
 `extra_params.chat_template_kwargs.enable_thinking` is accepted as a bounded
 deployment extension; it is not part of the OpenAI Responses API.
 
-## 5. Memory context
+## 5. Chat Completions (deprecated compatibility)
+
+`POST /v1/chat/completions` is a deprecated Dubnium/Sage compatibility adapter. `/v1/responses` is canonical. The adapter MUST use the same validation, routing, memory/specialist orchestration, execution, and metadata path; it MUST NOT define a second execution or authorization policy.
+
+`model` MUST match a configured logical alias. `apex` is canonical; `supervisor` is accepted only as deprecated compatibility and resolves to `apex`. A chat response echoes the requested alias and includes canonical/requested alias metadata.
+
+The current slice is non-streaming and text-only. It accepts `messages` (system/developer/user/assistant with string or text-part content), `max_tokens` or `max_completion_tokens`, `temperature`, `top_p`, and `stop`. System/developer content becomes caller instructions after the gateway's immutable policy. Multiple user/assistant turns are serialized into canonical `input` with role prefixes.
+
+`stream` MUST be false or absent; `true` returns `501 not_implemented`. `tools`, `tool_choice`, `response_format`, logprobs, `n`, and other chat-only fields are rejected before backend dispatch with `501 not_implemented`; unknown fields return `400 unsupported_field`; non-text content returns `400 unsupported_content`. `/v1/responses` rejects chat-shaped `messages` and `max_tokens` so it cannot be used as an undocumented second chat path.
+
+Successful responses include `Deprecation: true`, a `Link` header to `/v1/responses`, and a `Warning` header. Errors include the same headers and the normalized `dubnium` envelope, including `retryable`. Responses include a sanitized `dubnium` extension with contract version, canonical/requested aliases, memory, specialist, authority, execution, and optional lineage. The object contains only public metadata fields; routing, private backend identifiers, and specialist backend names are excluded.
+
+## 6. Memory context
 
 Supported memory modes are `off` and `read-only`.
 
@@ -80,7 +94,7 @@ beneath gateway policy.
 The response reports whether memory was disabled, unavailable, used, empty,
 or reduced.
 
-## 6. Specialist requests
+## 7. Specialist requests
 
 A specialist request requires a non-empty `kind` and `input.prompt`.
 
@@ -92,7 +106,7 @@ Unsupported or disabled specialists are rejected before model backend
 dispatch. Public specialist metadata MUST NOT expose private backend
 identifiers.
 
-## 7. Trusted execution and lineage
+## 8. Trusted execution and lineage
 
 Every successful non-streaming response includes gateway-authored execution
 identity with contract version, requested alias, resolved route identity,
@@ -110,7 +124,7 @@ emits a lineage object linking request, supervisor execution, specialist
 invocation, and synthesis. When no specialist delegation occurs, lineage MAY
 be absent.
 
-## 8. Errors and streaming
+## 9. Errors and streaming
 
 Errors use the normalized Dubnium envelope with code, message, type, contract
 version, and retryable status.
@@ -121,17 +135,21 @@ as `response.completed`, `response.failed`, or `response.incomplete`. It does
 not emit or require the Chat Completions `[DONE]` marker.
 
 Invalid requests return `400`; oversized bodies `413`; unsupported media types
-`415`; unavailable required dependencies `503`.
+`415`; unavailable required dependencies `503`; unimplemented chat-only
+features in the deprecated adapter return `501 not_implemented`.
 
 Backend failures MUST NOT intentionally expose private backend response text,
 model paths, provider endpoints, or exception details.
 
-## 9. Compatibility and threat assumptions
+## 10. Compatibility and threat assumptions
 
 The OpenAI Responses API defines the wire-level compatibility surface. The
 Dubnium profile is experimental and has no compatibility guarantee; its
 in-place revision retains the identifier `dubnium.llm-gateway.v1` because no
-compatibility commitment exists.
+compatibility commitment exists. The deprecated Chat Completions adapter is
+non-streaming and text-only; accepting chat streaming, tool calls, structured
+output, or other chat-only features is a compatibility extension that requires
+a reviewed contract revision and conformance cases.
 
 Implementers MUST account for alias confusion, capability smuggling, forged
 identity, prompt injection, untrusted function definitions and arguments,
